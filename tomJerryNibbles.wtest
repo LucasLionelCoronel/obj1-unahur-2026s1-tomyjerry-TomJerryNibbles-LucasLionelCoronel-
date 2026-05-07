@@ -1,0 +1,86 @@
+import wollok.mirror.*
+import tomJerryNibbles.*
+
+describe "Tom y jerry - velocidad máxima" {
+
+  test "velocidad inicial de tom" {
+
+    assert.equals(10, tom.velocidadMaxima())
+    assert.equals(50, tom.energia())
+  }
+
+  test "tom come a jerry" {
+
+    tom.comerRaton(jerry)
+
+    assert.equals(15.2, tom.velocidadMaxima())
+    assert.equals(102, tom.energia())
+  }
+
+  test "tom corre 24 metros" {
+    tom.comerRaton(jerry) //Recreacion
+
+    tom.correr(24)
+
+    assert.equals(14, tom.velocidadMaxima())
+    assert.equals(90, tom.energia())
+  }
+  test "tom come a nibbles" {
+    tom.comerRaton(jerry)
+    tom.correr(24)//Recreacion
+
+    tom.comerRaton(nibbles)
+
+    assert.equals(18.7, tom.velocidadMaxima())
+    assert.equals(137, tom.energia())
+  }
+    test "jerry cumple años" {
+    tom.comerRaton(jerry)
+    tom.correr(24)
+    tom.comerRaton(nibbles)//Recreacion
+
+    jerry.cumpleAños(true)
+    tom.comerRaton(jerry)
+
+    assert.equals(25.9, tom.velocidadMaxima())
+    assert.equals(209, tom.energia())
+  }
+    test "tom corre 38 metros" {
+    tom.comerRaton(jerry)
+    tom.correr(24)
+    tom.comerRaton(nibbles)
+    jerry.cumpleAños(true)
+    tom.comerRaton(jerry)//Recreacion
+
+    tom.correr(38)
+
+    assert.equals(24, tom.velocidadMaxima())
+    assert.equals(190, tom.energia())
+  }
+
+}
+
+describe "ronda 2-3, cazar desde lejos" {
+  test "cerebro aumenta su inteligencia"{
+    cerebro.aumentarInteligencia(5)
+
+    assert.equals(10, cerebro.inteligencia())
+  }
+
+  test "tom come a cerebro"{
+    cerebro.aumentarInteligencia(5)//Recreacion
+    tom.comerRaton(cerebro)
+
+    assert.equals(14.2, tom.velocidadMaxima())
+    assert.equals(92, tom.energia())
+  }
+
+  test "tom intenta cazar a jerry" {
+    cerebro.aumentarInteligencia(5)
+    tom.comerRaton(cerebro)//Recreacion
+
+    tom.cazarA(jerry, 20)
+    assert.equals(19.4, tom.velocidadMaxima())
+    assert.equals(144, tom.energia())
+  }
+}
